@@ -1,0 +1,9 @@
+Files for the scene "moon". All were changed from their sources.
+
+relief.jpg   Slopes and sunlight clearance worked out from the Moon height map ldem_4_uint.tif
+colour.jpg   Reprojected and toned down from lroc_color_2k.jpg
+             Both: NASA's Scientific Visualization Studio, CGI Moon Kit (Lunar Reconnaissance Orbiter, LOLA and LROC)
+earth.jpg    NASA Blue Marble, relit and redrawn as seen from the Moon. The clouds are drawn by code, not photographed.
+stars.bin    From the HYG Database v4.4 by David Nash (astronexus). This file is under CC BY-SA 4.0:
+             https://creativecommons.org/licenses/by-sa/4.0/
+             Format, 6 bytes a star, brightest first: y and z of the direction (int16, 1/32767), (magnitude + 2) x 25, (B-V + 0.4) x 100.

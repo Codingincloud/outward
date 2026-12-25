@@ -1,0 +1,9 @@
+rings.png  Changed from "8k saturn ring alpha" by Solar System Scope (solarsystemscope.com), CC BY 4.0.
+           One line through the picture, stretched so the ring edges sit at their measured distances,
+           turned into thickness and scaled to typical measured depths, contrast of fine ringlets raised.
+           The thin F ring was added from its known distance.
+bands.png  Changed from "2k saturn" by Solar System Scope, CC BY 4.0. Averaged round the planet, local contrast raised.
+stars.bin  Adapted from HYG v4.4 by David Nash (codeberg.org/astronexus/hyg), CC BY-SA 4.0, and shared under CC BY-SA 4.0.
+           Directions turned to Saturn's axes, stars to magnitude 6.2 around the Sun's side of the sky.
+           8 bytes a star, little endian: int16 x, y, z (/32767); uint8 (magnitude + 2) * 28; uint8 (B-V + 0.5) * 90.
+Made with saturn-pack.py.

@@ -1,0 +1,15 @@
+stars.bin and stars-more.bin
+
+Made from the HYG star database, version 4.4, by David Nash (astronexus).
+Source: https://codeberg.org/astronexus/hyg  (file data/hyg/CURRENT/hyg_v44.csv.gz)
+Source licence: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+These two packed files are an adaptation and are published under the same licence, CC BY-SA 4.0.
+
+What was changed: stars without a known distance were left out; only stars bright enough to see from
+Earth or from the camera's path were kept (magnitude 6.5 in stars.bin, 7.5 in stars-more.bin); only
+direction, distance, magnitude and colour index were kept; the numbers were rounded to fit 8 bytes a star.
+The Sun was left out. No position, distance or colour was invented. Stars with no colour index in the
+catalogue were given 0.6, close to the Sun's colour.
+The script that does this, and the file layout, is stars-pack.py.

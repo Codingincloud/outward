@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://prashant-ghimire.com.np/outward/">
+<meta name="theme-color" content="#000000">
+<title>Outward: from the Moon to the whole galaxy</title>
+<meta name="description" content="Scroll away from the Earth: the far side of the Moon, Saturn from behind, the real stars of Orion coming apart, and a model of the Milky Way.">
+<link rel="preload" href="fonts/national-park-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="outward.css">
+<script>
+/* Before anything is drawn: is this the moving page or the page of still pictures? Same switches as the main site. */
+(function (r, q) {
+  var c = navigator.connection || {}, m = null, lv = null;
+  try { m = localStorage.getItem("pg.motion"); lv = sessionStorage.getItem("pg.level"); } catch (e) {}
+  if (/[?&]motion=off/.test(q)) m = "off"; else if (/[?&]motion\b/.test(q)) m = "on";
+  if (m === "off" || (m !== "on" && matchMedia("(prefers-reduced-motion: reduce)").matches)) r.classList.add("calm");
+  var f = /[?&]level=(full|light|still)/.exec(q);
+  r.dataset.level = f ? f[1] : c.saveData || /2g/.test(c.effectiveType || "") ? "still" : lv || (navigator.deviceMemory <= 2 ? "light" : "full");
+  r.classList.add("js");
+  if (!window.WebGLRenderingContext || r.dataset.level === "still") r.classList.add("nogl");
+  if (!r.classList.contains("calm") && !r.classList.contains("nogl")) r.classList.add("live");
+})(document.documentElement, location.search);
+</script>
+</head>
+<body>
+<a class="skip" href="#milky-way">Skip to the end</a>
+
+<canvas class="view" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div class="rim" aria-hidden="true"></div>
+<header class="top">
+  <a class="home" href="https://prashant-ghimire.com.np/"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M9.5 3 4.5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Portfolio</a>
+  <div class="tools">
+    <button type="button" data-motion>Pause motion</button>
+    <button type="button" data-credits aria-haspopup="dialog">Credits</button>
+  </div>
+</header>
+
+<p class="note" role="status">The moving version stopped. These are still pictures of the same trip.</p>
+
+<nav class="stops" aria-label="Stops">
+  <a href="#moon">Moon</a>
+  <a href="#saturn">Saturn</a>
+  <a href="#orion">Orion</a>
+  <a href="#milky-way">Milky Way</a>
+</nav>
+<p class="far" aria-hidden="true"></p>
+
+<main>
+  <section id="start" style="--at:0">
+    <div class="shot">
+      <picture><source media="(max-width: 700px)" srcset="stills/open-s.webp"><img src="stills/open.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The far side of the Moon, half lit. Long shadows show the craters along the line between day and night."></picture>
+      <div class="cap cap--title" data-cap="0 0 .42 .8">
+        <h1>Outward</h1>
+        <p><span class="when-live">Scroll to leave the Earth: </span><span class="when-still">Leaving the Earth: </span>past the Moon and Saturn, through the nearest stars, to the whole galaxy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="moon" style="--at:1.35" aria-labelledby="h-moon">
+    <div class="shot">
+      <picture><source media="(max-width: 700px)" srcset="stills/moon-s.webp"><img src="stills/moon.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The half-lit Moon with a small half-lit Earth behind it."></picture>
+      <div class="cap" data-cap=".85 1.15 2.05 2.4">
+        <h2 id="h-moon">The Moon</h2>
+        <p>This is the far side, which always faces away from us. The small blue ball is the Earth, 384,400 km behind it.</p>
+        <p>A radio signal from the Earth to the Moon and back takes 2.6 seconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="saturn" style="--at:4.5" aria-labelledby="h-saturn">
+    <div class="shot">
+      <picture><source media="(max-width: 700px)" srcset="stills/saturn-s.webp"><img src="stills/saturn.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The night side of Saturn. The rings glow with sunlight from behind, and the planet's shadow lies across them."></picture>
+      <div class="cap" data-cap="4.0 4.3 5.1 5.45">
+        <h2 id="h-saturn">Saturn, from behind</h2>
+        <p>The planet hides the Sun. Its light shines through the rings, and Saturn's shadow falls across them.</p>
+        <p>A signal there and back takes 2.2 to 3.1 hours, depending on the date.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="orion" style="--at:6.3" aria-labelledby="h-orion">
+    <div class="shot">
+      <picture><source media="(max-width: 700px)" srcset="stills/orion-s.webp"><source media="(min-width: 901px)" srcset="stills/orion-h.webp"><img src="stills/orion.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The constellation Orion with lines between its stars, and the Sun as one bright point beside it."></picture>
+      <div class="cap" data-cap="5.98 6.18 6.55 6.85">
+        <h2 id="h-orion">Orion, as we see it</h2>
+        <p>Its stars look close together. They are not.</p>
+        <p>The bright point is the Sun. The Earth, the Moon and Saturn are all inside that one point.</p>
+      </div>
+    </div>
+    <div class="shot">
+      <picture><source media="(max-width: 700px)" srcset="stills/apart-s.webp"><source media="(min-width: 901px)" srcset="stills/apart-h.webp"><img src="stills/apart.webp" width="1440" height="900" loading="lazy" decoding="async" alt="The same stars seen from far to one side. Lines run from the Sun to each star of Orion and end at very different distances."></picture>
+      <div class="cap" data-cap="7.85 8.15 8.7 8.95">
+        <h2>Orion, seen from the side</h2>
+        <p>A line runs from the Sun to each star, with a dot every 250 light years. Bellatrix is about 250 away, Betelgeuse 500, Alnilam 2,000. The small figure is the shape we see from home.</p>
+        <p class="when-live">Drag to look around. <span class="tap">Click</span> a star to see when its light left.</p>
+      </div>
+    </div>
+    <div class="cap cap--note" data-cap="9.1 9.3 9.6 9.85">
+      <p>Almost every star you can see without a telescope is within a few thousand light years of us.<span class="when-live"> The edge of this ball is only where our star list ends.</span></p>
+    </div>
+    <div class="cap cap--star" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="milky-way" tabindex="-1" style="--at:13" aria-labelledby="h-galaxy">
+    <div class="shot">
+      <picture><source media="(max-width: 700px)" srcset="stills/galaxy-s.webp"><img src="stills/galaxy.webp" width="1440" height="900" loading="lazy" decoding="async" alt="A model of the Milky Way from above: a bright bar in the middle and spiral arms around it, with the place of the Sun marked."></picture>
+      <div class="cap cap--end" data-cap="12.1 12.6 99 99">
+        <h2 id="h-galaxy">The Milky Way</h2>
+        <p>A model. Nobody has photographed our galaxy from outside.</p>
+        <p>We are about 26,600 light years from its centre. All the stars of Orion that you passed lie close to our mark.</p>
+        <p class="go"><a class="btn" href="https://prashant-ghimire.com.np/earth/">Back to Earth</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="marks">
+  <div class="mark mark--earth" aria-hidden="true"><span>Earth</span></div>
+  <div class="mark mark--here" aria-hidden="true"><span>You are here</span></div>
+</div>
+
+<dialog class="credits" aria-labelledby="h-credits">
+  <form method="dialog"><button aria-label="Close credits">Close</button></form>
+  <h2 id="h-credits">Credits</h2>
+  <dl>
+    <dt>Moon</dt>
+    <dd>Colour and height maps from the <a href="https://svs.gsfc.nasa.gov/4720" target="_blank" rel="noopener">CGI Moon Kit</a>, NASA's Scientific Visualization Studio. Reprojected and toned down; shadows worked out from the heights.</dd>
+    <dt>Earth</dt>
+    <dd>NASA Blue Marble, relit for this view. The clouds are drawn by code.</dd>
+    <dt>Saturn</dt>
+    <dd>Ring and cloud pictures by <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changed: reduced to one line each, ring edges moved to their measured distances, contrast raised.</dd>
+    <dt>Stars</dt>
+    <dd><a href="https://codeberg.org/astronexus/hyg" target="_blank" rel="noopener">HYG database 4.4</a> by David Nash, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Shortened and packed. The packed files have the same licence: <a href="scenes/data/stars.bin" download>stars</a>, <a href="scenes/data/stars-more.bin" download>more stars</a>, <a href="scenes/moon-data/stars.bin" download>Moon sky</a>, <a href="scenes/saturn-data/stars.bin" download>Saturn sky</a>, and the <a href="scenes/data/STARS-LICENCE.txt">licence note</a>.</dd>
+    <dt>Milky Way</dt>
+    <dd>Drawn by code. The arms follow distances measured by <a href="https://doi.org/10.3847/1538-4357/ab4a11" target="_blank" rel="noopener">Reid and others, 2019</a>, the bar the length and angle measured by Wegg and others, 2015 (Monthly Notices 450, 4050). The far side is partly a guess, as on every map of it.</dd>
+    <dt>Typeface</dt>
+    <dd>National Park, <a href="fonts/National-Park-OFL.txt">SIL Open Font License</a>.</dd>
+  </dl>
+  <h3>What is not literal</h3>
+  <p>Sizes, distances and star positions are real. Between the stops the camera turns to another part of the sky. Brightness is not real: a camera could not show faint stars beside a sunlit Moon or ring. The faint band behind Orion lies in its true place, but its clouds are invented, and so are the single stars in the galaxy; only the pattern follows the data.</p>
+</dialog>
+
+<script src="scenes/point.js" defer></script>
+<script src="scenes/moon.js" defer></script>
+<script src="scenes/saturn.js" defer></script>
+<script src="scenes/stars.js" defer></script>
+<script src="scenes/galaxy.js" defer></script>
+<script src="outward.js" defer></script>
+</body>
+</html>
